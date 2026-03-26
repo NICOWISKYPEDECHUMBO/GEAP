@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de Planilhas</title>
+    <!-- Bootstrap para estrutura e estilos básicos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css"
+      integrity="sha512-n/2xFZxQdANtE2ED/ez4I2UxgbNqQMtknyuaCMJM8/t9Ols3E8HkeRKtHXccTkkpgh4p8e+9vbMZ+6p2Cxe0ig=="
+      crossorigin="anonymous"
+    />
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="bg-dark text-light">
+    <div id="app" class="container py-4">
+      <h1 class="text-center text-info mb-4">Gerenciamento de Dados</h1>
+      <div class="d-flex justify-content-center gap-3">
+        <button class="btn btn-success" id="openImport">Importar Planilha</button>
+        <button class="btn btn-primary" id="openSearch">Consultar Dados</button>
+      </div>
+    </div>
+    <!-- Modal de importação -->
+    <div id="importModal" class="modal-overlay" hidden>
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-secondary text-light">
+          <div class="modal-header">
+            <h5 class="modal-title">Importar Dados</h5>
+            <button type="button" class="btn-close btn-close-white" aria-label="Fechar" id="closeImport"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="datasetName" class="form-label">Nome da tabela</label>
+              <input
+                type="text"
+                id="datasetName"
+                class="form-control"
+                pattern="[A-Za-z0-9_]+"
+                placeholder="Ex.: minha_tabela"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="importData" class="form-label">Cole os dados da planilha</label>
+              <textarea id="importData" class="form-control" rows="8" placeholder="Cole aqui os dados da planilha (tabulações, vírgulas ou ponto e vírgula)"></textarea>
+            </div>
+            <div class="mb-3 text-end">
+              <button type="button" class="btn btn-outline-light" id="previewImport">Pré‑visualizar</button>
+              <button type="button" class="btn btn-success" id="saveImport">Salvar</button>
+            </div>
+            <div id="importPreview" class="table-responsive"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal de consulta -->
+    <div id="searchModal" class="modal-overlay" hidden>
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-secondary text-light">
+          <div class="modal-header">
+            <h5 class="modal-title">Consultar Dados</h5>
+            <button type="button" class="btn-close btn-close-white" aria-label="Fechar" id="closeSearch"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-2">
+              <div class="col-md-6">
+                <label for="selectDataset" class="form-label">Tabela:</label>
+                <select id="selectDataset" class="form-select"></select>
+              </div>
+              <div class="col-md-6" id="statusFilterContainer" style="display: none;">
+                <label for="selectStatus" class="form-label">Situação:</label>
+                <select id="selectStatus" class="form-select">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table id="dataTable" class="table table-striped table-bordered table-dark" style="width:100%">
+                <thead></thead>
+                <tbody></tbody>
+                <tfoot>
+                  <tr></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- JS bibliotecas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <!-- Script principal -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

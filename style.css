@@ -1,0 +1,74 @@
+/* Estilos globais e modais personalizados para aplicação. */
+
+/* Oculta a sobreposição e impede deslocamento do fundo quando o modal está ativo. */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+/* Ajuste da largura para modal de importação e consulta com tema escuro. */
+.modal-content {
+  border-radius: 0.5rem;
+  border: 1px solid #2c2f33;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Personaliza os botões de fechamento para serem visíveis no tema escuro. */
+.btn-close-white {
+  filter: invert(1);
+}
+
+/* Ajusta campos de formulário no tema escuro. */
+.form-control, .form-select {
+  background-color: #1f2a38;
+  color: #f1f1f1;
+  border: 1px solid #354259;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #213a55;
+  color: #f1f1f1;
+  border-color: #4e8bc4;
+  box-shadow: none;
+}
+
+/* Estiliza tabelas na modal de consulta. */
+table.dataTable tbody tr {
+  background-color: #1f2a38;
+  color: #dee2e6;
+}
+
+table.dataTable thead th {
+  background-color: #213a55;
+  color: #64b5f6;
+}
+
+table.dataTable tfoot th {
+  background-color: #213a55;
+  color: #64b5f6;
+}
+
+/* Estiliza inputs de filtro no cabeçalho duplicado */
+.filters input[type="text"], .filters select {
+  width: 100%;
+  padding: 0.25rem;
+  background-color: #2a3c5b;
+  color: #f1f1f1;
+  border: 1px solid #374f72;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.filters input[type="text"]::placeholder {
+  color: #8faec9;
+}
